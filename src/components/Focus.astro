@@ -1,0 +1,32 @@
+---
+import { focusAreas } from '../data/site';
+---
+
+<section id="focus" class="section focus">
+  <div class="wrap two layout">
+    <div class="head">
+      <span class="label">Focus areas</span>
+      <h2 class="h2">Whatever brings you here, <strong>we can make space for it.</strong></h2>
+      <p class="body">You can reach out with a clear concern or simply with the feeling that something needs to shift. We will find the right starting point together.</p>
+    </div>
+    <ul class="list">
+      {focusAreas.map((f) => <li>{f}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .focus { background: var(--sage); }
+  .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 112px; align-items: start; }
+  .head { display: flex; flex-direction: column; gap: 24px; }
+  .list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px;
+    border-top: 1px solid var(--sage-line);
+  }
+  li { padding: 22px 0; border-bottom: 1px solid var(--sage-line); font-size: 16px; color: var(--navy); }
+
+  @media (max-width: 960px) {
+    .list { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

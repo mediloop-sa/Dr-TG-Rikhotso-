@@ -1,0 +1,74 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="top" class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <img
+      src="/images/hero-1600.webp"
+      srcset="/images/hero-900.webp 900w, /images/hero-1600.webp 1568w"
+      sizes="(max-width: 960px) 100vw, 58vw"
+      alt=""
+      width="1568"
+      height="2352"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+  <div class="hero-wash" aria-hidden="true"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <span class="label">Individual · Relationship · Trauma counselling</span>
+      <h1 class="h1">Gentle support for the life <strong>you are living.</strong></h1>
+      <p class="body lead">A calm, confidential space to pause, make sense of what is happening, and begin again with support.</p>
+      <span class="rule"></span>
+      <span class="label where">In person in {site.address.town}, {site.address.province} // Online sessions available</span>
+      <div class="actions">
+        <a class="btn btn-white" href="#contact">Book a free consultation</a>
+        <a class="btn btn-light" href="#about">Meet {site.shortName}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden; background: var(--navy);
+    min-height: 740px; display: flex; align-items: center;
+  }
+  .hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; }
+  .hero-media img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 60% 40%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 18%, #000 42%), linear-gradient(to top, transparent 0%, #000 24%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 18%, #000 42%), linear-gradient(to top, transparent 0%, #000 24%);
+    mask-composite: intersect;
+  }
+  .hero-wash {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(27,42,68,1) 0%, rgba(27,42,68,0.92) 36%, rgba(27,42,68,0.35) 60%, rgba(27,42,68,0) 82%);
+  }
+  .hero-inner { position: relative; width: 100%; }
+  .hero-text { max-width: 560px; display: flex; flex-direction: column; gap: 28px; padding: 112px 0; }
+  .hero .label { color: var(--on-navy); }
+  .hero .h1 { color: var(--white); }
+  .lead { max-width: 470px; font-size: 17px; color: var(--on-navy-strong); }
+  .rule { width: 100%; max-width: 420px; background: var(--white); opacity: .5; }
+  .where { line-height: 2; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+
+  @media (max-width: 960px) {
+    .hero { flex-direction: column; align-items: stretch; min-height: 0; }
+    .hero-media { position: relative; width: 100%; height: 420px; }
+    .hero-media img {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 100%);
+      -webkit-mask-composite: source-over;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 100%);
+      mask-composite: add;
+    }
+    .hero-wash { display: none; }
+    .hero-text { padding: 0 0 72px; margin-top: -40px; }
+  }
+</style>

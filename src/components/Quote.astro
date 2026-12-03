@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="quote-band">
+  <figure class="wrap quote">
+    <figcaption class="label">A note from {site.shortName}</figcaption>
+    <blockquote>“For me, psychology goes beyond work — it is a life mission to understand and help people.”</blockquote>
+    <span class="rule" aria-hidden="true"></span>
+  </figure>
+</section>
+
+<style>
+  .quote-band { background: var(--navy); }
+  .quote {
+    margin: 0 auto; padding-top: 120px; padding-bottom: 120px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px;
+  }
+  .label { color: var(--on-navy-soft); }
+  blockquote {
+    margin: 0; max-width: 900px; font-size: 36px; line-height: 1.45; font-weight: 300;
+    font-style: italic; color: var(--white); text-wrap: balance;
+  }
+  .rule { width: 56px; background: var(--white); opacity: .5; }
+
+  @media (max-width: 960px) {
+    .quote { padding-top: 88px; padding-bottom: 88px; }
+    blockquote { font-size: 26px; }
+  }
+</style>

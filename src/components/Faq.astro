@@ -1,0 +1,44 @@
+---
+import { faqs } from '../data/site';
+---
+
+<section id="faq" class="section">
+  <div class="wrap two layout">
+    <div class="head">
+      <span class="label">Good to know</span>
+      <h2 class="h2">Questions, <strong>answered gently.</strong></h2>
+      <p class="body">Not sure where to begin? These are a few things people often ask before getting in touch.</p>
+    </div>
+    <div class="list">
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary>
+            <span>{f.q}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+          </summary>
+          <p class="body">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 112px; align-items: start; }
+  .head { display: flex; flex-direction: column; gap: 24px; }
+  .list { border-top: 1px solid var(--navy); }
+  details { border-bottom: 1px solid var(--line-2); }
+  summary {
+    list-style: none; cursor: pointer; min-height: 44px; padding: 28px 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    font-size: 17px; font-weight: 500; color: var(--navy);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; color: var(--navy); transition: transform .3s; }
+  details[open] summary svg { transform: rotate(45deg); }
+  details .body { padding: 0 56px 28px 0; }
+
+  @media (max-width: 960px) {
+    details .body { padding-right: 0; }
+  }
+</style>

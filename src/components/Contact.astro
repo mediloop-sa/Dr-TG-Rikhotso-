@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="contact">
+  <div class="wrap inner">
+    <span class="label">Your next step</span>
+    <h2 class="h2">You do not have to <strong>face things alone.</strong></h2>
+    <p class="body">Call or email {site.shortName} for a free 15-minute consultation. Sessions are by appointment only.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href={site.phoneHref}>Call {site.phone}</a>
+      <a class="btn btn-line email" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--sage); }
+  .inner {
+    padding-top: 140px; padding-bottom: 140px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px;
+  }
+  .h2 { font-size: 52px; max-width: 760px; }
+  .body { max-width: 540px; font-size: 17px; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px; }
+  .email { text-transform: none; letter-spacing: .06em; font-size: 13px; }
+
+  @media (max-width: 960px) {
+    .inner { padding-top: 88px; padding-bottom: 88px; }
+    .h2 { font-size: 34px; }
+  }
+</style>

@@ -1,0 +1,19 @@
+{
+  "name": "dr-tg-rikhotso",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Dr T.G. Rikhotso Counselling, Hoedspruit",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

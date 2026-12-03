@@ -1,0 +1,97 @@
+---
+import { nav } from '../data/site';
+const left = nav.filter((n) => n.label !== 'Practice');
+---
+
+<header class="header">
+  <div class="wrap header-inner">
+    <nav class="nav-left" aria-label="Main">
+      {left.map((item) => <a class="navlink" href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <a class="logo" href="#top" aria-label="Dr T.G. Rikhotso Counselling, back to top">
+      <span class="logo-name">DR T.G. RIKHOTSO</span>
+      <span class="logo-sub">COUNSELLING · PhD</span>
+    </a>
+
+    <div class="nav-right">
+      <a class="navlink desk" href="#practice">Practice</a>
+      <a class="btn btn-line desk book" href="#contact">Book a session</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
+    {nav.map((item) => <a class="navlink" href={item.href}>{item.label === 'Focus' ? 'Focus areas' : item.label}</a>)}
+    <a class="btn btn-solid" href="#contact">Book a free consultation</a>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.burger');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    const setOpen = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('resize', () => { if (window.innerWidth > 960) setOpen(false); });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    height: var(--header-h);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center; gap: 24px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 32px; }
+  .nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
+  .navlink {
+    text-decoration: none; font-size: 11px; letter-spacing: .24em; font-weight: 500;
+    text-transform: uppercase; color: var(--navy); padding: 12px 0;
+    border-bottom: 1px solid transparent; transition: border-color .2s;
+  }
+  .navlink:hover { color: var(--navy); border-bottom-color: var(--navy); }
+  .book { min-height: 42px; padding: 0 20px; }
+  .logo { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; }
+  .logo-name { font-size: 17px; letter-spacing: .32em; font-weight: 500; color: var(--navy); white-space: nowrap; }
+  .logo-sub { font-size: 9px; letter-spacing: .42em; color: var(--muted); white-space: nowrap; }
+
+  .burger {
+    display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
+    background: none; border: 0; padding: 0; color: var(--navy); cursor: pointer;
+  }
+  .icon-close { display: none; }
+  .burger[aria-expanded='true'] .icon-open { display: none; }
+  .burger[aria-expanded='true'] .icon-close { display: block; }
+
+  .mobile-menu {
+    border-top: 1px solid var(--line); background: var(--white);
+    padding: 8px 24px 32px; display: flex; flex-direction: column;
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu .navlink { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .mobile-menu .btn { margin-top: 28px; }
+
+  @media (max-width: 960px) {
+    .header-inner { grid-template-columns: minmax(0, 1fr) auto; }
+    .nav-left, .desk { display: none; }
+    .burger { display: inline-flex; }
+    .logo { align-items: flex-start; }
+    .logo-name { font-size: 14px; letter-spacing: .24em; }
+    .logo-sub { font-size: 8px; letter-spacing: .34em; }
+  }
+</style>

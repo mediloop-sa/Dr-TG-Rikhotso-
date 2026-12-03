@@ -1,0 +1,52 @@
+---
+import { services } from '../data/site';
+---
+
+<section id="services" class="section">
+  <div class="wrap stack">
+    <div class="two intro">
+      <div class="head">
+        <span class="label">Ways we can work together</span>
+        <h2 class="h2">Support that meets you <strong>where you are.</strong></h2>
+      </div>
+      <p class="body">There is no perfect way to begin. We start with a conversation, at a pace that feels manageable for you.</p>
+    </div>
+
+    <div class="two grid">
+      {services.map((s, i) => (
+        <article class="svc">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <div class="svc-body">
+            <h3>{s.title}</h3>
+            <p class="body">{s.description}</p>
+            <a class="text-link" href="#contact">
+              Enquire
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack { display: flex; flex-direction: column; gap: 72px; }
+  .intro { gap: 96px; align-items: end; }
+  .intro .body { max-width: 460px; }
+  .head { display: flex; flex-direction: column; gap: 24px; }
+  .grid { column-gap: 96px; border-top: 1px solid var(--navy); }
+  .svc {
+    display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 20px;
+    padding: 44px 0; border-bottom: 1px solid var(--line-2);
+  }
+  .num { font-size: 13px; font-weight: 500; color: var(--accent); padding-top: 6px; }
+  .svc-body { display: flex; flex-direction: column; gap: 14px; }
+  .svc-body .body { max-width: 440px; }
+  h3 { margin: 0; font-size: 22px; font-weight: 500; color: var(--navy); }
+
+  @media (max-width: 960px) {
+    .grid { gap: 0 !important; }
+    .svc { padding: 32px 0; }
+  }
+</style>

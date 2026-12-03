@@ -1,0 +1,44 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="about" class="section">
+  <div class="wrap two about">
+    <div class="photo-wrap">
+      <div class="photo-bg" aria-hidden="true"></div>
+      <div class="photo">
+        <img src="/images/dr-rikhotso.webp" alt={site.fullName} width="740" height="925" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <div class="text">
+      <span class="label">About {site.shortName}</span>
+      <h2 class="h2">There is strength in <strong>asking for support.</strong></h2>
+      <p class="body intro">My work as a registered counsellor is driven by passion, dedication, and a genuine desire to support others.</p>
+      <p class="body">I believe in creating a safe, respectful and non-judgemental space where individuals are free to express their thoughts and feelings openly. Every person’s story matters, and I am here to listen, walk alongside you, and help you navigate life’s challenges.</p>
+      <p class="body">Seeking support reflects strength, not weakness. Whether you are facing emotional pain, personal challenges, or simply need someone to talk to, you are welcome here.</p>
+      <div class="sign">
+        <span class="name">{site.fullName}</span>
+        <span class="cred">{site.credentials} · Practice no. {site.practiceNumber}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 112px; align-items: center; }
+  .photo-wrap { position: relative; }
+  .photo-bg { position: absolute; left: 32px; top: 32px; right: -32px; bottom: -32px; background: var(--sage); }
+  .photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #dee3e9; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  .text { display: flex; flex-direction: column; gap: 28px; }
+  .intro { font-size: 18px; color: var(--navy); line-height: 1.7; }
+  .sign { display: flex; flex-direction: column; gap: 4px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .name { font-size: 15px; font-weight: 500; color: var(--navy); }
+  .cred { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .photo-bg { left: 16px; top: 16px; right: 0; bottom: -16px; }
+    .photo { margin-right: 16px; }
+  }
+</style>

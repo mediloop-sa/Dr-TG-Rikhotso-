@@ -1,0 +1,55 @@
+---
+import { practiceDetails } from '../data/site';
+---
+
+<section id="practice" class="practice">
+  <div class="photo">
+    <img
+      src="/images/consulting-room.webp"
+      alt="The consulting room in Hoedspruit, with a navy sofa and armchair"
+      width="1178"
+      height="872"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="text">
+    <span class="label">The practice</span>
+    <h2 class="h2">A thoughtful space <strong>to begin.</strong></h2>
+    <p class="body">Available in person in Hoedspruit and online, so you can choose the kind of support that feels right for you.</p>
+    <dl>
+      {practiceDetails.map((d) => (
+        <div class="row">
+          <dt class="label">{d.label}</dt>
+          <dd>{d.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <a class="btn btn-light" href="#contact">Make an enquiry</a>
+  </div>
+</section>
+
+<style>
+  .practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--navy); color: var(--white); }
+  .photo { position: relative; min-height: 640px; overflow: hidden; background: var(--navy-hover); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; }
+  .text {
+    padding: 112px max(48px, calc((100vw - var(--wrap)) / 2 + 48px)) 112px 96px;
+    display: flex; flex-direction: column; justify-content: center; gap: 28px;
+  }
+  .label { color: var(--on-navy-soft); }
+  .h2 { color: var(--white); }
+  .body { color: var(--on-navy); }
+  dl { margin: 8px 0 0; border-top: 1px solid var(--navy-line); }
+  .row { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--navy-line); }
+  dt { padding-top: 3px; }
+  dd { margin: 0; font-size: 15px; color: var(--white); }
+  .btn { align-self: flex-start; margin-top: 12px; }
+
+  @media (max-width: 960px) {
+    .practice { grid-template-columns: minmax(0, 1fr); }
+    .photo { min-height: 340px; }
+    .text { padding: 72px 24px; }
+    .row { grid-template-columns: 120px minmax(0, 1fr); }
+  }
+</style>
