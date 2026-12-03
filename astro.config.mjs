@@ -5,5 +5,5 @@ import { defineConfig } from 'astro/config';
 // (e.g. 'https://www.yourdomain.co.za'). It is used for the canonical
 // URL and social-sharing image links.
 export default defineConfig({
-  site: undefined,
+  site: 'https://www.drtgrikhotso.co.za',
 });

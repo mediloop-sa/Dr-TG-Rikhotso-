@@ -34,4 +34,4 @@ To replace one, keep the same file name, or update the path in the component.
 
 1. Import this repository in Vercel. It detects Astro automatically (build command `astro build`, output `dist`).
 2. Add the custom domain under **Project → Settings → Domains** and add the DNS records Vercel shows at the domain registrar. Vercel issues the SSL certificate automatically.
-3. Set `site` in `astro.config.mjs` to the live domain (e.g. `https://www.example.co.za`) so the canonical URL and link-preview image use full URLs.
+3. The live domain is set as `site` in `astro.config.mjs` (https://www.drtgrikhotso.co.za). It is used for the canonical URL and link-preview image.
